@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14161a">
+  <meta name="description" content="Build a balanced Apex Legends squad.">
+  <title>Apex Legends Team Picker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Apex Legends Team Picker</h1>
+    <p class="intro">Choose up to three Legends and build a balanced squad.</p>
+
+    <section aria-labelledby="legend-heading">
+      <h2 id="legend-heading">Choose your Legends <span id="pick-count" class="count">0 of 3 picked</span></h2>
+      <div id="legend-list"></div>
+    </section>
+
+    <section aria-labelledby="team-heading">
+      <h2 id="team-heading">Your team</h2>
+      <button id="build-btn" type="button">Build team</button>
+      <div id="team" aria-live="polite" style="margin-top: 16px;">
+        <p class="placeholder">Press "Build team" to see your squad.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="legends.js"></script>
+  <script src="balance.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
