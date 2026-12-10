@@ -10,24 +10,62 @@
 </head>
 <body>
   <main>
-    <h1>Apex Legends Team Picker</h1>
-    <p class="intro">Choose up to three Legends and build a balanced squad.</p>
+    <header class="app-header">
+      <h1>Apex Legends Team Picker</h1>
+      <p class="intro">Build a squad that balances aggression, defense, and support.</p>
+    </header>
 
-    <section aria-labelledby="legend-heading">
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab-btn active" id="picker-tab" type="button" aria-selected="true">Team Picker</button>
+      <button class="tab-btn" id="settings-tab" type="button" aria-selected="false">Settings</button>
+    </nav>
+
+    <section id="picker-panel" class="tab-panel" aria-labelledby="picker-tab">
       <h2 id="legend-heading">Choose your Legends <span id="pick-count" class="count">0 of 3 picked</span></h2>
       <div id="legend-list"></div>
-    </section>
-
-    <section aria-labelledby="team-heading">
       <h2 id="team-heading">Your team</h2>
       <button id="build-btn" type="button">Build team</button>
       <div id="team" aria-live="polite" style="margin-top: 16px;">
         <p class="placeholder">Press "Build team" to see your squad.</p>
       </div>
     </section>
+
+    <section id="settings-panel" class="tab-panel" aria-labelledby="settings-tab" hidden>
+      <h2>Score settings</h2>
+      <p class="intro">Set class defaults, then optionally give individual Legends their own scores.</p>
+
+      <div class="settings-card">
+        <h3>1. Edit class defaults</h3>
+        <label for="class-select">Legend class</label>
+        <select id="class-select"></select>
+        <div class="score-grid" id="class-score-fields"></div>
+        <button id="save-class-btn" type="button">Save class scores</button>
+        <p id="class-status" class="settings-status" role="status">Class defaults are ready.</p>
+      </div>
+
+      <div class="settings-card">
+        <h3>2. Customize one Legend</h3>
+        <label for="legend-select">Legend</label>
+        <select id="legend-select"></select>
+        <p id="legend-inherited" class="settings-note"></p>
+        <div class="score-grid" id="legend-score-fields"></div>
+        <div class="settings-actions">
+          <button id="save-legend-btn" type="button">Save Legend scores</button>
+          <button id="reset-legend-btn" class="secondary-btn" type="button">Use class defaults</button>
+        </div>
+        <p id="legend-status" class="settings-status" role="status">Legend settings are ready.</p>
+      </div>
+
+      <div class="settings-card">
+        <h3>Restore defaults</h3>
+        <p class="settings-note">Reset all class scores and individual overrides to the original values.</p>
+        <button id="reset-all-btn" class="secondary-btn" type="button">Reset all settings</button>
+      </div>
+    </section>
   </main>
 
   <script src="legends.js"></script>
+  <script src="settings.js"></script>
   <script src="balance.js"></script>
   <script src="script.js"></script>
 </body>
