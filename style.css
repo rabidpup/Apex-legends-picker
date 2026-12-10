@@ -218,3 +218,42 @@ h3 {
 @media (max-width: 520px) {
   .score-grid { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* Settings card refinements */
+.settings-card {
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+}
+.settings-card h3 {
+  font-size: .82rem;
+  letter-spacing: .09em;
+}
+.settings-card select:focus-visible,
+.score-field input:focus-visible,
+.tab-btn:focus-visible,
+.settings-card button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.score-grid {
+  align-items: end;
+}
+.score-total {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  padding: 9px 11px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: .9rem;
+  font-weight: 650;
+}
+.score-total.valid { color: #75d69a; }
+.score-total.invalid { color: #f0a18d; }
+.settings-note { line-height: 1.55; }
+.settings-status { line-height: 1.5; }
+@media (max-width: 520px) {
+  .settings-card { padding: 16px; }
+  .settings-actions { flex-direction: column; }
+  .settings-actions button { width: 100%; }
+}
