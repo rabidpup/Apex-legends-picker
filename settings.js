@@ -63,30 +63,44 @@ function getLegendScores(legend) {
 
 function updateClassScores(className, scores) {
   if (!Object.hasOwn(classSettings, className) || !isValidScoreSet(scores)) return false;
+  const previous = classSettings[className];
   classSettings[className] = { ...scores };
-  return saveAppSettings();
+  if (saveAppSettings()) return true;
+  classSettings[className] = previous;
+  return false;
 }
 
 function updateLegendScores(legendName, scores) {
   if (!LEGENDS.some((legend) => legend.name === legendName) || !isValidScoreSet(scores)) {
     return false;
   }
+  const previous = legendSettings[legendName];
   legendSettings[legendName] = { ...scores };
-  return saveAppSettings();
+  if (saveAppSettings()) return true;
+  if (previous) legendSettings[legendName] = previous;
+  else delete legendSettings[legendName];
+  return false;
 }
 
 function resetLegendScores(legendName) {
+  const previous = legendSettings[legendName];
   delete legendSettings[legendName];
-  return saveAppSettings();
+  if (saveAppSettings()) return true;
+  if (previous) legendSettings[legendName] = previous;
+  return false;
 }
 
 function resetAllSettings() {
+  const previousClasses = classSettings;
+  const previousLegends = legendSettings;
   classSettings = JSON.parse(JSON.stringify(DEFAULT_CLASS_SETTINGS));
   legendSettings = {};
   try {
     localStorage.removeItem(SETTINGS_STORAGE_KEY);
     return true;
   } catch (error) {
+    classSettings = previousClasses;
+    legendSettings = previousLegends;
     console.error("Could not reset saved settings.", error);
     return false;
   }
