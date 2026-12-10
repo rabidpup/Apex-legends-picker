@@ -133,9 +133,34 @@ function makeScoreFields(container, values, prefix) {
     input.inputMode = "numeric";
     input.value = values[key];
     input.required = true;
+    input.addEventListener("input", () => updateScoreTotal(container, prefix));
     wrapper.append(label, input);
     container.appendChild(wrapper);
   }
+
+  const total = document.createElement("p");
+  total.className = "score-total";
+  total.id = prefix + "-score-total";
+  total.setAttribute("aria-live", "polite");
+  container.appendChild(total);
+  updateScoreTotal(container, prefix);
+}
+
+function updateScoreTotal(container, prefix) {
+  const values = scoreKeys.map((key) => {
+    const input = document.getElementById(prefix + "-" + key);
+    return input && input.value.trim() !== "" ? Number(input.value) : NaN;
+  });
+  const total = values.every(Number.isFinite)
+    ? values.reduce((sum, value) => sum + value, 0)
+    : null;
+  const totalEl = document.getElementById(prefix + "-score-total");
+  if (!totalEl) return;
+  totalEl.textContent = total === null
+    ? "Total: enter all three scores"
+    : "Total: " + total + " / 100" + (total === 100 ? " — valid" : " — must equal 100");
+  totalEl.classList.toggle("valid", total === 100);
+  totalEl.classList.toggle("invalid", total !== 100);
 }
 
 function readScoreFields(prefix) {
@@ -164,8 +189,8 @@ function renderSettings() {
   const hasOverride = Boolean(legendSettings[legend.name]);
   makeScoreFields(legendFields, getLegendScores(legend), "legend");
   document.getElementById("legend-inherited").textContent = hasOverride
-    ? "This Legend has custom scores that override its class defaults."
-    : "This Legend currently inherits its class defaults.";
+    ? "Custom override active. " + legend.name + " uses these scores instead of the " + legend.class + " defaults."
+    : "Using " + legend.class + " class defaults. Save scores here to create a personal override.";
   document.getElementById("reset-legend-btn").disabled = !hasOverride;
 }
 
@@ -176,7 +201,7 @@ document.getElementById("save-class-btn").addEventListener("click", () => {
   const status = document.getElementById("class-status");
   const scores = readScoreFields("class");
   if (!scores) {
-    status.textContent = "Enter whole numbers from 0 to 100 that add up to exactly 100.";
+    status.textContent = "Check the total: all three scores must be whole numbers from 0 to 100 and add up to exactly 100.";
     return;
   }
   const saved = updateClassScores(classSelect.value, scores);
