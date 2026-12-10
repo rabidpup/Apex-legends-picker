@@ -3,10 +3,12 @@
 const TEAM_SIZE = 3;
 const TIE_TOLERANCE = 1e-9;
 
+// Use an individual override when present; otherwise use the class default.
 function getScores(legend) {
   return getLegendScores(legend);
 }
 
+// Lower scores mean the team's combined profile is closer to an even balance.
 function teamImbalance(team) {
   let aggressive = 0;
   let defensive = 0;
@@ -27,6 +29,7 @@ function teamImbalance(team) {
   );
 }
 
+// Generate every unique group of the requested size.
 function combinations(items, size) {
   if (size === 0) return [[]];
   const result = [];
@@ -38,6 +41,7 @@ function combinations(items, size) {
   return result;
 }
 
+// Keep the player's picks and fill remaining slots with the most balanced team.
 function buildTeam(pickedNames) {
   const picked = LEGENDS.filter((legend) => pickedNames.includes(legend.name));
   const available = LEGENDS.filter((legend) => !pickedNames.includes(legend.name));
