@@ -14,7 +14,6 @@
       <h1>Apex Legends Team Picker</h1>
       <p class="intro">Build a squad that balances aggression, defense, and support.</p>
     </header>
-
     <nav class="tabs" aria-label="Main navigation">
       <button class="tab-btn active" id="picker-tab" type="button" aria-selected="true">Team Picker</button>
       <button class="tab-btn" id="settings-tab" type="button" aria-selected="false">Settings</button>
@@ -25,17 +24,17 @@
       <div id="legend-list"></div>
       <h2 id="team-heading">Your team</h2>
       <button id="build-btn" type="button">Build team</button>
-      <div id="team" aria-live="polite" style="margin-top: 16px;">
+      <div id="team" aria-live="polite" style="margin-top:16px">
         <p class="placeholder">Press "Build team" to see your squad.</p>
       </div>
     </section>
 
     <section id="settings-panel" class="tab-panel" aria-labelledby="settings-tab" hidden>
       <h2>Score settings</h2>
-      <p class="intro">Set class defaults, then optionally give individual Legends their own scores.</p>
+      <p class="intro">Edit class defaults, then optionally customize individual Legends.</p>
 
       <div class="settings-card">
-        <h3>1. Edit class defaults</h3>
+        <h3>1. Class defaults</h3>
         <label for="class-select">Legend class</label>
         <select id="class-select"></select>
         <div class="score-grid" id="class-score-fields"></div>
@@ -44,7 +43,7 @@
       </div>
 
       <div class="settings-card">
-        <h3>2. Customize one Legend</h3>
+        <h3>2. Individual Legend override</h3>
         <label for="legend-select">Legend</label>
         <select id="legend-select"></select>
         <p id="legend-inherited" class="settings-note"></p>
