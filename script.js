@@ -215,7 +215,7 @@ document.getElementById("save-legend-btn").addEventListener("click", () => {
   const status = document.getElementById("legend-status");
   const scores = readScoreFields("legend");
   if (!scores) {
-    status.textContent = "Enter whole numbers from 0 to 100 that add up to exactly 100.";
+    status.textContent = "Check the total: all three scores must be whole numbers from 0 to 100 and add up to exactly 100.";
     return;
   }
   const saved = updateLegendScores(legendSelect.value, scores);
